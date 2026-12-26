@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>English From Zero</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f7f4;
+  color: #24352c;
+}
+
+header {
+  background: #176b45;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 5px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 8px;
+}
+
+.container {
+  padding: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #00000012;
+}
+
+button {
+  background: #176b45;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+select {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ENGLISH FROM ZERO</h1>
+  <h2>እንግሊዝኛ ከዜሮ</h2>
+  <p id="subtitle">Learn English Step by Step</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h3 id="languageLabel">Select Language</h3>
+  <select id="language">
+    <option value="English">English</option>
+    <option value="Amharic">አማርኛ</option>
+  </select>
+</div>
+
+  <div class="card">
+    <h3>Select Language / ቋንቋ ምረጥ</h3>
+    <select id="language">
+      <option>English</option>
+      <option>Amharic</option>
+    </select>
+  </div>
+
+</div>
+
+<footer>
+  English From Zero | Version 1.0
+</footer>
+<script>
+
+const language = document.getElementById("language");
+
+language.addEventListener("change", function() {
+
+  if (language.value === "Amharic") {
+
+    document.getElementById("subtitle").textContent =
+      "እንግሊዝኛን በደረጃ ተማር";
+
+    document.getElementById("welcome").textContent =
+      "እንኳን ደህና መጣህ!";
+
+    document.getElementById("welcomeAm").textContent =
+      "ትምህርትህን ጀምር";
+
+    document.getElementById("description").textContent =
+      "ዛሬ እንግሊዝኛ መማር ጀምር።";
+
+    document.getElementById("startBtn").textContent =
+      "ትምህርት ጀምር";
+
+    document.getElementById("languageLabel").textContent =
+      "ቋንቋ ምረጥ";
+
+  } else {
+
+    document.getElementById("subtitle").textContent =
+      "Learn English Step by Step";
+
+    document.getElementById("welcome").textContent =
+      "Welcome!";
+
+    document.getElementById("welcomeAm").textContent =
+      "እንኳን ደህና መጣህ!";
+
+    document.getElementById("description").textContent =
+      "Start learning English today.";
+
+    document.getElementById("startBtn").textContent =
+      "Start Learning";
+
+    document.getElementById("languageLabel").textContent =
+      "Select Language";
+
+  }
+
+});
+/<body> 
+/<html>
