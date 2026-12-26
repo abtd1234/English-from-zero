@@ -181,6 +181,34 @@ footer {
 #pronunciationAmharic,
 #pronunciationGuide {
   text-align: center;
+}
+#grammarLessons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.grammar-box {
+  background: #e5f3e9;
+  color: #176b45;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#grammarTitle {
+  text-align: center;
+  color: #176b45;
+  font-size: 30px;
+}
+
+#grammarExample,
+#grammarTranslation,
+#grammarAmharic {
+  text-align: center;
 }  
 </style>
 </head>
@@ -283,6 +311,32 @@ footer {
 
   <button onclick="speakPronunciation()">
     🔊 Listen
+  </button>
+
+</div>  
+<div class="card">
+
+  <h2>Grammar / ሰዋሰው</h2>
+
+  <p>Learn simple English grammar.</p>
+  <p>ቀላል የእንግሊዝኛ ሰዋሰው ተማር።</p>
+
+  <div id="grammarLessons"></div>
+
+  <h2 id="grammarTitle">I am</h2>
+
+  <h3 id="grammarAmharic">እኔ ነኝ</h3>
+
+  <p id="grammarExample">
+    I am a student.
+  </p>
+
+  <p id="grammarTranslation">
+    እኔ ተማሪ ነኝ።
+  </p>
+
+  <button onclick="speakGrammar()">
+    🔊 Listen / አዳምጥ
   </button>
 
 </div>  
@@ -601,6 +655,65 @@ function speakPronunciation() {
 }
 
 displayPronunciation(); 
+ const grammarData = [
+  ["I am", "እኔ ነኝ", "I am a student.", "እኔ ተማሪ ነኝ።"],
+  ["You are", "አንተ ነህ / አንቺ ነሽ", "You are my friend.", "አንተ ጓደኛዬ ነህ።"],
+  ["He is", "እሱ ነው", "He is a teacher.", "እሱ መምህር ነው።"],
+  ["She is", "እሷ ናት", "She is happy.", "እሷ ደስተኛ ናት።"],
+  ["We are", "እኛ ነን", "We are students.", "እኛ ተማሪዎች ነን።"],
+  ["They are", "እነሱ ናቸው", "They are teachers.", "እነሱ መምህራን ናቸው።"]
+];
+
+let currentGrammar = grammarData[0];
+
+function displayGrammar() {
+
+  const grid = document.getElementById("grammarLessons");
+
+  grammarData.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.className = "grammar-box";
+    button.textContent = item[0];
+
+    button.onclick = function() {
+
+      currentGrammar = item;
+
+      document.getElementById("grammarTitle").textContent =
+        item[0];
+
+      document.getElementById("grammarAmharic").textContent =
+        item[1];
+
+      document.getElementById("grammarExample").textContent =
+        item[2];
+
+      document.getElementById("grammarTranslation").textContent =
+        item[3];
+
+      speakGrammar();
+    };
+
+    grid.appendChild(button);
+  });
+}
+
+function speakGrammar() {
+
+  const speech = new SpeechSynthesisUtterance(
+    currentGrammar[2]
+  );
+
+  speech.lang = "en-US";
+  speech.rate = 0.8;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
+displayGrammar(); 
 </script>
 /<body> 
 /<html>
