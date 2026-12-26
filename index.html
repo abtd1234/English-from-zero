@@ -339,6 +339,59 @@ footer {
     🔊 Listen / አዳምጥ
   </button>
 
+</div>
+ <div class="card">
+  <h2>Speaking & Listening</h2>
+
+  <h3 id="speakingTitle">Hello!</h3>
+  <p id="speakingAmharic">ሰላም!</p>
+
+  <p id="speakingDialogue">
+    Hello! How are you?
+  </p>
+
+  <button onclick="speakDialogue()">
+    🔊 Listen
+  </button>
+
+  <button onclick="nextDialogue()">
+    Next Conversation
+  </button>
+</div> 
+ <div class="card">
+  <h2>Reading Practice</h2>
+
+  <h3 id="readingTitle">My Family</h3>
+
+  <p id="readingText">
+    My name is Abebe. I have a father, a mother,
+    and two sisters.
+  </p>
+
+  <p id="readingAmharic">
+    ስሜ አበበ ነው። አባት፣ እናትና ሁለት እህቶች አሉኝ።
+  </p>
+
+  <button onclick="speakReading()">🔊 Listen</button>
+
+  <button onclick="nextReading()">Next Reading</button>
+</div> 
+<div class="card">
+  <h2>Writing Practice</h2>
+
+  <p id="writingQuestion">
+    Write this sentence: My name is Abebe.
+  </p>
+
+  <textarea
+    id="writingAnswer"
+    rows="3"
+    placeholder="Write your sentence here..."
+  ></textarea>
+
+  <button onclick="checkWriting()">Check Answer</button>
+
+  <p id="writingFeedback"></p>
 </div>  
   <footer>
   English From Zero | Version 1.0
@@ -714,6 +767,170 @@ function speakGrammar() {
 }
 
 displayGrammar(); 
+ const speakingData = [
+  {
+    title: "Greeting",
+    amharic: "ሰላምታ",
+    dialogue: "Hello! How are you?"
+  },
+  {
+    title: "Introducing Yourself",
+    amharic: "ራስን ማስተዋወቅ",
+    dialogue: "My name is Abebe. I am a student."
+  },
+  {
+    title: "At School",
+    amharic: "በትምህርት ቤት",
+    dialogue: "Good morning, teacher."
+  },
+  {
+    title: "Thank You",
+    amharic: "አመሰግናለሁ",
+    dialogue: "Thank you very much."
+  },
+  {
+    title: "Goodbye",
+    amharic: "ደህና ሁን",
+    dialogue: "Goodbye! See you tomorrow."
+  }
+];
+
+let currentDialogue = 0;
+
+function displayDialogue() {
+  const item = speakingData[currentDialogue];
+
+  document.getElementById("speakingTitle").textContent =
+    item.title;
+
+  document.getElementById("speakingAmharic").textContent =
+    item.amharic;
+
+  document.getElementById("speakingDialogue").textContent =
+    item.dialogue;
+}
+
+function speakDialogue() {
+  const text = speakingData[currentDialogue].dialogue;
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 0.8;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
+function nextDialogue() {
+  currentDialogue++;
+
+  if (currentDialogue >= speakingData.length) {
+    currentDialogue = 0;
+  }
+
+  displayDialogue();
+}
+
+displayDialogue(); 
+const readingData = [
+  {
+    title: "My Family",
+    text: "My name is Abebe. I have a father, a mother, and two sisters.",
+    amharic: "ስሜ አበበ ነው። አባት፣ እናትና ሁለት እህቶች አሉኝ።"
+  },
+  {
+    title: "My School",
+    text: "I go to school every day. I learn English and mathematics.",
+    amharic: "በየቀኑ ወደ ትምህርት ቤት እሄዳለሁ። እንግሊዝኛና ሒሳብ እማራለሁ።"
+  },
+  {
+    title: "My Friend",
+    text: "I have a good friend. We study and play together.",
+    amharic: "ጥሩ ጓደኛ አለኝ። አብረን እናጠናለን እና እንጫወታለን።"
+  }
+];
+
+let currentReading = 0;
+
+function displayReading() {
+  const item = readingData[currentReading];
+
+  document.getElementById("readingTitle").textContent = item.title;
+  document.getElementById("readingText").textContent = item.text;
+  document.getElementById("readingAmharic").textContent = item.amharic;
+}
+
+function speakReading() {
+  const speech = new SpeechSynthesisUtterance(
+    readingData[currentReading].text
+  );
+
+  speech.lang = "en-US";
+  speech.rate = 0.8;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
+function nextReading() {
+  currentReading++;
+
+  if (currentReading >= readingData.length) {
+    currentReading = 0;
+  }
+
+  displayReading();
+}
+
+displayReading();  
+const writingExercises = [
+  {
+    question: "Write this sentence: My name is Abebe.",
+    answer: "My name is Abebe."
+  },
+  {
+    question: "Write this sentence: I am a student.",
+    answer: "I am a student."
+  },
+  {
+    question: "Write this sentence: I love English.",
+    answer: "I love English."
+  }
+];
+
+let currentWriting = 0;
+
+function checkWriting() {
+  const userAnswer = document
+    .getElementById("writingAnswer")
+    .value.trim();
+
+  const correctAnswer = writingExercises[currentWriting].answer;
+
+  const feedback = document.getElementById("writingFeedback");
+
+  if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+    feedback.textContent = "Excellent! Correct answer. በጣም ጥሩ!";
+    feedback.style.color = "green";
+  } else {
+    feedback.textContent = "Try again! እንደገና ሞክር።";
+    feedback.style.color = "red";
+  }
+}
+
+function nextWriting() {
+  currentWriting++;
+
+  if (currentWriting >= writingExercises.length) {
+    currentWriting = 0;
+  }
+
+  document.getElementById("writingQuestion").textContent =
+    writingExercises[currentWriting].question;
+
+  document.getElementById("writingAnswer").value = "";
+  document.getElementById("writingFeedback").textContent = "";
+}  
 </script>
 /<body> 
 /<html>
