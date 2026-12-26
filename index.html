@@ -99,6 +99,61 @@ footer {
   text-align: center;
   font-size: 45px;
   color: #176b45;
+}
+
+#phonicsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.phonics-box {
+  padding: 14px 5px;
+  background: #e5f3e9;
+  border: none;
+  border-radius: 10px;
+  color: #176b45;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.phonics-box:active {
+  background: #176b45;
+  color: white;
+}
+
+#phonicsLetter {
+  text-align: center;
+  font-size: 40px;
+  color: #176b45;
+} 
+
+#vocabularyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.word-box {
+  background: #e5f3e9;
+  color: #176b45;
+  border-radius: 12px;
+  padding: 18px 8px;
+  font-size: 19px;
+  font-weight: bold;
+  border: none;
+}
+
+#wordTitle,
+#wordAmharic {
+  text-align: center;
+}
+
+#wordTitle {
+  color: #176b45;
+  font-size: 30px;
 }  
 </style>
 </head>
@@ -145,6 +200,40 @@ footer {
     🔊 Listen / አዳምጥ
   </button>
 </div>
+<div class="card">
+  <h2>Phonics / የፊደላት ድምፅ</h2>
+
+  <p>Learn the sounds of English letters.</p>
+  <p>የእንግሊዝኛ ፊደላትን ድምፅ ተማር።</p>
+
+  <div id="phonicsGrid"></div>
+
+  <h2 id="phonicsLetter">A a</h2>
+
+  <h3 id="phonicsSound">Sound: /æ/</h3>
+
+  <p id="phonicsExample">Apple - ፖም</p>
+
+  <button onclick="speakPhonics()">
+    🔊 Listen / አዳምጥ
+  </button>
+</div> 
+<div class="card">
+  <h2>Vocabulary / የቃላት ትምህርት</h2>
+
+  <p>Learn English words with pictures.</p>
+  <p>ቃላትን በምስልና በድምፅ ተማር።</p>
+
+  <div id="vocabularyGrid"></div>
+
+  <h2 id="wordTitle">Apple</h2>
+  <h3 id="wordAmharic">ፖም</h3>
+  <p id="wordPronunciation">Pronunciation: Apple</p>
+
+  <button onclick="speakWord()">
+    🔊 Listen / አዳምጥ
+  </button>
+</div>  
   <footer>
   English From Zero | Version 1.0
 </footer>
@@ -264,6 +353,142 @@ function speakLetter() {
 }
 
 displayAlphabet(); 
+ const phonicsData = [
+  ["A","æ","Apple","ፖም"],
+  ["B","b","Ball","ኳስ"],
+  ["C","k","Cat","ድመት"],
+  ["D","d","Dog","ውሻ"],
+  ["E","e","Egg","እንቁላል"],
+  ["F","f","Fish","ዓሣ"],
+  ["G","g","Goat","ፍየል"],
+  ["H","h","Hat","ባርኔጣ"],
+  ["I","ɪ","Ink","ቀለም"],
+  ["J","dʒ","Jam","ጃም"],
+  ["K","k","Kite","ካይት"],
+  ["L","l","Lion","አንበሳ"],
+  ["M","m","Milk","ወተት"],
+  ["N","n","Nose","አፍንጫ"],
+  ["O","ɒ","Orange","ብርቱካን"],
+  ["P","p","Pen","እስክሪብቶ"],
+  ["Q","kw","Queen","ንግሥት"],
+  ["R","r","Rain","ዝናብ"],
+  ["S","s","Sun","ፀሐይ"],
+  ["T","t","Tree","ዛፍ"],
+  ["U","ʌ","Umbrella","ጃንጥላ"],
+  ["V","v","Van","ቫን"],
+  ["W","w","Water","ውሃ"],
+  ["X","ks","Box","ሳጥን"],
+  ["Y","j","Yellow","ቢጫ"],
+  ["Z","z","Zoo","የእንስሳት ማቆያ"]
+];
+
+let currentPhonics = phonicsData[0];
+
+function displayPhonics() {
+
+  const grid = document.getElementById("phonicsGrid");
+
+  phonicsData.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.className = "phonics-box";
+    button.textContent = item[0];
+
+    button.onclick = function() {
+
+      currentPhonics = item;
+
+      document.getElementById("phonicsLetter").textContent =
+        item[0] + " " + item[0].toLowerCase();
+
+      document.getElementById("phonicsSound").textContent =
+        "Sound: /" + item[1] + "/";
+
+      document.getElementById("phonicsExample").textContent =
+        item[2] + " - " + item[3];
+
+      speakPhonics();
+    };
+
+    grid.appendChild(button);
+  });
+}
+
+function speakPhonics() {
+
+  const speech = new SpeechSynthesisUtterance(
+    currentPhonics[2]
+  );
+
+  speech.lang = "en-US";
+  speech.rate = 0.75;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
+displayPhonics(); 
+const vocabulary = [
+  ["Apple", "ፖም"],
+  ["Book", "መጽሐፍ"],
+  ["Cat", "ድመት"],
+  ["Dog", "ውሻ"],
+  ["Water", "ውሃ"],
+  ["House", "ቤት"],
+  ["School", "ትምህርት ቤት"],
+  ["Teacher", "መምህር"],
+  ["Student", "ተማሪ"],
+  ["Pen", "እስክሪብቶ"],
+  ["Sun", "ፀሐይ"],
+  ["Moon", "ጨረቃ"]
+];
+
+let currentWord = vocabulary[0][0];
+
+function displayVocabulary() {
+
+  const grid = document.getElementById("vocabularyGrid");
+
+  vocabulary.forEach(word => {
+
+    const button = document.createElement("button");
+
+    button.className = "word-box";
+    button.textContent = word[0];
+
+    button.onclick = function() {
+
+      currentWord = word[0];
+
+      document.getElementById("wordTitle").textContent =
+        word[0];
+
+      document.getElementById("wordAmharic").textContent =
+        word[1];
+
+      document.getElementById("wordPronunciation").textContent =
+        "Pronunciation: " + word[0];
+
+      speakWord();
+    };
+
+    grid.appendChild(button);
+  });
+}
+
+function speakWord() {
+
+  const speech = new SpeechSynthesisUtterance(currentWord);
+
+  speech.lang = "en-US";
+  speech.rate = 0.8;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
+displayVocabulary();  
 </script>
 /<body> 
 /<html>
